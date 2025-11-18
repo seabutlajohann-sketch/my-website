@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Your Company Name — Reliable Modern Services</title>
+  <meta name="description" content="Reliable, modern, customer-focused services. Quick turnaround, affordable pricing and excellent communication.">
+  <link rel="icon" href="favicon.ico">
+  <!--
+    HOW TO USE:
+    1) Save this file as `index.html`.
+    2) Replace placeholders (YOUR_COMPANY_NAME, logo.png, form endpoint).
+    3) To make the contact form work: sign up at https://formspree.io or https://getform.io and replace FORM_ENDPOINT below.
+    4) Host on GitHub Pages, Netlify, or Vercel for a live site.
+  -->
+  <style>
+    :root{--brand:#3b82f6;--accent:#7c3aed;--muted:#6b7280;--bg:#f8fafc}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#0f172a;margin:0;background:var(--bg)}
+    a{color:var(--brand);text-decoration:none}
+    header{background:#fff;box-shadow:0 3px 10px rgba(2,6,23,0.06);position:sticky;top:0;z-index:50}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo img{height:44px;width:44px;object-fit:contain;border-radius:8px}
+    .navlinks{display:flex;gap:18px;align-items:center}
+    .cta{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center;padding:48px 0}
+    .hero h1{font-size:32px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .cards{display:flex;gap:12px;flex-wrap:wrap}
+    .card{background:#fff;padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.06);flex:1;min-width:200px}
+
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
+    .service{background:#fff;padding:18px;border-radius:12px}
+
+    .portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .portfolio img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+
+    .about, .contact, footer{margin:36px 0;padding:24px;background:#fff;border-radius:12px}
+    .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:20px}
+    label{display:block;margin-bottom:6px;font-weight:600}
+    input, textarea, select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef}
+    button{background:var(--brand);color:#fff;padding:10px 14px;border-radius:10px;border:0}
+
+    footer{display:flex;justify-content:space-between;align-items:center}
+    .socials{display:flex;gap:10px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .portfolio{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .services{grid-template-columns:1fr}
+      .portfolio{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <!-- Replace logo.png with your logo file -->
+        <img src="logo.png" alt="Your Company Logo" onerror="this.style.display='none'">
+        <div>
+          <div style="font-weight:800">YOUR COMPANY NAME</div>
+          <div style="font-size:12px;color:var(--muted)">Reliable • Modern • Fast</div>
+        </div>
+      </div>
+      <nav class="navlinks">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Reliable, modern services — done right, on time.</h1>
+        <p>We help homeowners and small businesses with fast, high-quality work and transparent pricing. Get a free quote in under 24 hours.</p>
+        <div class="cards">
+          <div class="card">
+            <strong>Quick Quotes</strong>
+            <p style="color:var(--muted);margin:8px 0 0">Send photos or book a visit — we’ll reply within one business day.</p>
+          </div>
+          <div class="card">
+            <strong>Skilled Team</strong>
+            <p style="color:var(--muted);margin:8px 0 0">Trained professionals, insured and dependable.</p>
+          </div>
+          <div class="card">
+            <strong>Customer Support</strong>
+            <p style="color:var(--muted);margin:8px 0 0">After-service support and satisfaction checks.</p>
+          </div>
+        </div>
+        <div style="margin-top:18px">
+          <a href="#contact" class="cta">Get a free quote</a>
+          <a href="#portfolio" style="margin-left:12px">See our work</a>
+        </div>
+      </div>
+
+      <aside style="padding:20px;background:linear-gradient(180deg,rgba(124,58,237,0.08),rgba(59,130,246,0.06));border-radius:12px">
+        <h3 style="margin-top:0">Quick Booking</h3>
+        <p style="color:var(--muted);margin-bottom:12px">Pick a time and we'll confirm.</p>
+        <form id="mini-booking" onsubmit="event.preventDefault();alert('Booking demo — replace with calendar integration like Calendly.');">
+          <label for="name-mini">Name</label>
+          <input id="name-mini" required>
+          <label for="phone-mini" style="margin-top:8px">Phone</label>
+          <input id="phone-mini" required>
+          <div style="margin-top:12px"><button type="submit">Request booking</button></div>
+        </form>
+      </aside>
+    </section>
+
+    <section id="services">
+      <h2>Services</h2>
+      <div class="services">
+        <div class="service">
+          <h4>Service One</h4>
+          <p style="color:var(--muted)">Short description of the service, the outcomes and who it’s for.</p>
+        </div>
+        <div class="service">
+          <h4>Service Two</h4>
+          <p style="color:var(--muted)">Short description of the service, the outcomes and who it’s for.</p>
+        </div>
+        <div class="service">
+          <h4>Service Three</h4>
+          <p style="color:var(--muted)">Short description of the service, the outcomes and who it’s for.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <h2>Portfolio</h2>
+      <div class="portfolio">
+        <img src="sample1.jpg" alt="Project 1" onerror="this.style.opacity=.35">
+        <img src="sample2.jpg" alt="Project 2" onerror="this.style.opacity=.35">
+        <img src="sample3.jpg" alt="Project 3" onerror="this.style.opacity=.35">
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>About Us</h2>
+      <p style="color:var(--muted)">We are a local team focused on delivering high-quality work with open communication and competitive pricing. Our mission is to make service easy — from booking to aftercare.</p>
+      <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+        <div style="background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.04)">
+          <strong>Years Experience</strong>
+          <div style="color:var(--muted)">5+</div>
+        </div>
+        <div style="background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.04)">
+          <strong>Happy Clients</strong>
+          <div style="color:var(--muted)">120+</div>
+        </div>
+        <div style="background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.04)">
+          <strong>Service Area</strong>
+          <div style="color:var(--muted)">Your City & Surrounds</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div>
+          <p style="color:var(--muted)">Prefer WhatsApp? Click to message us directly. Or use the form to send a quick request and we’ll respond within one business day.</p>
+          <p><strong>Phone:</strong> <a href="tel:+27123456789">+27 12 345 6789</a></p>
+          <p><strong>Email:</strong> <a href="mailto:hello@yourcompany.com">hello@yourcompany.com</a></p>
+          <p><strong>Address:</strong> Your City, South Africa</p>
+
+          <div style="margin-top:12px">
+            <a href="https://wa.me/27123456789" target="_blank">Message on WhatsApp</a>
+          </div>
+        </div>
+
+        <div>
+          <!-- Replace the FORM_ENDPOINT with your Formspree or Getform endpoint -->
+          <form id="contact-form">
+            <input type="hidden" name="_subject" value="New contact from website">
+            <label for="name">Name</label>
+            <input id="name" name="name" required>
+            <label for="email" style="margin-top:8px">Email</label>
+            <input id="email" name="email" type="email" required>
+            <label for="message" style="margin-top:8px">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+            <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+              <button type="submit">Send Message</button>
+              <div id="form-status" style="color:var(--muted);font-size:14px"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div style="margin-top:18px">
+        <!-- Optional Google Maps embed: replace src with your place -->
+        <iframe title="location" src="https://www.google.com/maps/embed?pb=" style="width:100%;height:220px;border:0;border-radius:8px;margin-top:12px"></iframe>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>YOUR COMPANY NAME</strong>
+        <div style="color:var(--muted);font-size:13px">© {year} All rights reserved.</div>
+      </div>
+      <div class="socials">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">TikTok</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // small script to handle the contact form via Formspree (or similar service)
+    // 1) Sign up at https://formspree.io (or getform.io) and get your FORM_ENDPOINT like: https://formspree.io/f/xxxxx
+    // 2) Replace FORM_ENDPOINT below
+
+    const FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID'; // <-- replace me
+
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('form-status');
+      status.textContent = 'Sending...';
+      const formData = new FormData(e.target);
+      try{
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: formData
+        });
+        if(res.ok){
+          status.textContent = 'Thanks — we got your message.';
+          e.target.reset();
+        } else {
+          const data = await res.json();
+          status.textContent = (data && data.error) ? data.error : 'Oops — there was a problem.';
+        }
+      } catch(err){
+        status.textContent = 'Network error — try again later.';
+      }
+    });
+
+    // small helper to set current year in footer
+    document.querySelectorAll('footer strong')[0].innerText = 'YOUR COMPANY NAME';
+    document.querySelectorAll('footer div')[1].innerText = `© ${new Date().getFullYear()} All rights reserved.`;
+  </script>
+</body>
+</html>
